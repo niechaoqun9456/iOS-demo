@@ -1,0 +1,9 @@
+{
+  "platform": "macos",
+  "macos": {
+    "xcode": "27"
+  },
+  "baseInstall": "[ ! -d '/agent/repos/iOS-demo' ] || cd '/agent/repos/iOS-demo' || exit $?\nbash .cursor/scripts/flutter-base-install.sh",
+  "install": "",
+  "start": ""
+}
