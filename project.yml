@@ -1,0 +1,51 @@
+name: MaterialYouHome
+options:
+  bundleIdPrefix: com.demo
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    CLANG_ENABLE_MODULES: YES
+targets:
+  MaterialYouHome:
+    type: application
+    platform: iOS
+    sources:
+      - path: MaterialYouHome
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.demo.MaterialYouHome
+        PRODUCT_NAME: MaterialYouHome
+        INFOPLIST_FILE: MaterialYouHome/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Material You
+        INFOPLIST_KEY_LSRequiresIPhoneOS: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleLightContent
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+  MaterialYouHomeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MaterialYouHomeTests
+    dependencies:
+      - target: MaterialYouHome
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.demo.MaterialYouHomeTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/MaterialYouHome.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MaterialYouHome"
+        BUNDLE_LOADER: "$(TEST_HOST)"
