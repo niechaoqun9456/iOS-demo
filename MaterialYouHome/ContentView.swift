@@ -35,24 +35,35 @@ struct ContentView: View {
                         }
                         .padding(.top, 24)
                     }
-                    .padding(.bottom, 88)
+                    .padding(.bottom, 96)
                 }
 
                 BottomNavigationBar(selectedTab: $selectedTab)
             }
+            .ignoresSafeArea(edges: .bottom)
 
-            FloatingActionButton {
-                showToast("Create")
+            VStack {
+                Spacer(minLength: 0)
+                HStack {
+                    Spacer(minLength: 0)
+                    FloatingActionButton {
+                        showToast("Create")
+                    }
+                    .padding(.trailing, 16)
+                    .padding(.bottom, 84)
+                }
             }
-            .padding(.trailing, 16)
-            .padding(.bottom, 84)
+            .ignoresSafeArea()
 
             if let toastMessage {
-                ToastBanner(message: toastMessage)
-                    .padding(.bottom, 100)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-                    .allowsHitTesting(false)
+                VStack {
+                    Spacer(minLength: 0)
+                    ToastBanner(message: toastMessage)
+                        .padding(.bottom, 156)
+                }
+                .ignoresSafeArea()
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .allowsHitTesting(false)
             }
         }
         .animation(.easeInOut(duration: 0.2), value: toastMessage)
@@ -105,7 +116,6 @@ private struct HeroCard: View {
                         endPoint: .trailing
                     )
                 )
-                .shadow(color: Theme.glow.opacity(0.4), radius: 16, x: 0, y: 12)
 
             VStack(alignment: .leading, spacing: 0) {
                 Text("Dynamic Color")
@@ -137,6 +147,7 @@ private struct HeroCard: View {
         .frame(maxWidth: .infinity)
         .frame(height: 200)
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .shadow(color: Theme.glow.opacity(0.4), radius: 16, x: 0, y: 12)
     }
 }
 
@@ -215,23 +226,24 @@ private struct ListSection: View {
                     }
                     .padding(.leading, 16)
                     .padding(.trailing, 16)
+                    .padding(.top, 16)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 64)
+                    .frame(height: 64, alignment: .top)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("list-\(row.title.lowercased())")
-
-                if index < rows.count - 1 {
-                    Rectangle()
-                        .fill(Color.white.opacity(0.08))
-                        .frame(height: 0.5)
-                        .padding(.leading, 72)
-                        .padding(.trailing, 16)
+                .overlay(alignment: .bottom) {
+                    if index < rows.count - 1 {
+                        Rectangle()
+                            .fill(Color.white.opacity(0.08))
+                            .frame(height: 0.5)
+                            .padding(.leading, 72)
+                            .padding(.trailing, 16)
+                    }
                 }
             }
         }
-        .padding(.top, 4)
         .frame(maxWidth: .infinity)
         .background(Theme.surface)
     }
@@ -293,7 +305,7 @@ private struct BottomNavigationBar: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: 80)
-        .background(Theme.surface.ignoresSafeArea(edges: .bottom))
+        .background(Theme.surface)
     }
 }
 
